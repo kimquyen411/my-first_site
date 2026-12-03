@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Week 10 Class 2</title>
+</head>
+<body>
+  <h1>Age Checker</h1>
+  <p id="message"></p>
+  <label for="age">Your age</label>
+  <input id="age" type="number">
+  <button id="check-btn">Check</button>
+  <p id="result" role="status"></p>
+  
+  <script>
+    const name = "Ana";
+    let count = 0;
+    count = count + 1;
+
+    console.log("Hello, " + name);
+    console.log("Count is " + count);
+
+//Step 3
+    function greet(name) {
+        return "Hello, " + name + "!";
+        }
+        
+document.getElementById("message").textContent = greet(name);
+
+//Step 4
+    function describeAge(age) {
+    if (age >= 18) {
+        return "Adult";
+    } else if (age >= 13) {
+        return "Teen";
+    } else {
+        return "Child";
+    }
+    }
+    
+//Step 5
+    const ageInput = document.getElementById("age");
+    const checkBtn = document.getElementById("check-btn");
+    const result = document.getElementById("result");
+    
+    // checkBtn.addEventListener("click", function () {
+    // const age = Number(ageInput.value);
+    // result.textContent = describeAge(age);
+    // });
+    checkBtn.addEventListener("click", function () {
+    if (ageInput.value === "") {
+        result.textContent = "Please type an age first.";
+        return;
+    }
+    const age = Number(ageInput.value);
+    result.textContent = describeAge(age);
+});
+
+</script>
+</body>
+</html>

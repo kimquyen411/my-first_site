@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 11 Class 1 Hands-On</title>
+  <style>
+    body { font-family: Calibri, Arial, sans-serif; color: #1a1a1a; max-width: 860px; margin: 0 auto; padding: 24px; line-height: 1.5; font-size: 17px; }
+    h1 { font-family: Cambria, Georgia, serif; color: #2a1748; font-size: 34px; margin-bottom: 4px; }
+    h2 { font-family: Cambria, Georgia, serif; color: #2a1748; font-size: 24px; margin-top: 32px; }
+    .meta { color: #555555; margin: 0; }
+    pre.code { background: #f2f2f2; padding: 12px 16px; border-radius: 6px; overflow-x: auto; font-size: 15px; }
+    pre.output { background: #eef4fb; border-left: 4px solid #5b3e96; padding: 10px 14px; border-radius: 4px; font-size: 15px; white-space: pre-wrap; min-height: 1.5em; }
+    .checkpoint { background: #ede7f6; border: 1px solid #5b3e96; padding: 10px 14px; border-radius: 6px; margin: 12px 0; }
+    .teacher { color: #3a3a3a; font-style: italic; }
+    .status { background: #fff8e6; border-left: 4px solid #f2a93b; padding: 10px 14px; border-radius: 4px; }
+    table { border-collapse: collapse; width: 100%; }
+    th { background: #2a1748; color: #ffffff; text-align: left; padding: 8px; }
+    td { border: 1px solid #c9dcf0; padding: 8px; vertical-align: top; }
+  </style>
+</head>
+<body>
+
+<p class="meta">INF 201: Intro to Web Technologies | Fall 2026</p>
+<p class="meta">Tuesday, November 3, 2026</p>
+<h1>Week 11 Class 1: Arrays, Objects, and Debugging</h1>
+
+<h2>Overview</h2>
+<p>You will work with two files: <strong>index.html</strong> (this page) and <strong>script.js</strong> (the JavaScript). Keep both in the same folder. The code for each step is in script.js, and its result appears in the grey box under the step. The same result also prints in the browser Console (F12).</p>
+<p class="status" id="status">Checking that script.js loaded...</p>
+
+<h2>Step 1: Confirm the script is connected</h2>
+<p><strong>Goal:</strong> check that index.html loads script.js.</p>
+<p><strong>Concept:</strong> the line <code>&lt;script src="script.js"&gt;</code> at the bottom of the page loads the JavaScript.</p>
+<pre class="output" id="out-1"></pre>
+<div class="checkpoint"><strong>Checkpoint:</strong> the box shows "script.js is connected to index.html."</div>
+
+<h2>Step 2: Create an Array</h2>
+<p><strong>Goal:</strong> store a list of values and read items by index.</p>
+<p><strong>Concept:</strong> an array is an ordered list. The first index is 0, and <code>length</code> is one more than the highest index.</p>
+<pre class="code">const fruits = ["Banana", "Orange", "Apple", "Mango"];
+console.log(fruits[0]);                  // "Banana"
+console.log(fruits[fruits.length - 1]);  // "Mango"</pre>
+<pre class="output" id="out-2"></pre>
+<div class="checkpoint"><strong>Checkpoint:</strong> the box shows "Banana" and "Mango".</div>
+
+<h2>Step 3: Add and Remove Items</h2>
+<p><strong>Goal:</strong> change the array with push, pop, unshift, and shift.</p>
+<p><strong>Concept:</strong> push and pop work at the end of an array. unshift and shift work at the start.</p>
+<pre class="code">fruits.push("Lemon");
+fruits.pop();
+fruits.unshift("Kiwi");
+fruits.shift();
+console.log(fruits.length);   // 4</pre>
+<pre class="output" id="out-3"></pre>
+<div class="checkpoint"><strong>Checkpoint:</strong> the length is 4, and the fruits are back to the original four.</div>
+
+<h2>Step 4: Loop Through the Array</h2>
+<p><strong>Goal:</strong> print every item in the array.</p>
+<p><strong>Concept:</strong> a for loop uses an index. forEach passes each item to a function.</p>
+<pre class="code">for (let i = 0; i &lt; fruits.length; i++) {
+  console.log(fruits[i]);
+}
+fruits.forEach(fruit =&gt; console.log(fruit));</pre>
+<pre class="output" id="out-4"></pre>
+<div class="checkpoint"><strong>Checkpoint:</strong> the four fruits appear twice, once from each loop.</div>
+
+<h2>Step 5: Convert and Check the Array</h2>
+<p><strong>Goal:</strong> turn the array into text and confirm it is an array.</p>
+<p><strong>Concept:</strong> <code>toString()</code> joins the items with commas. <code>typeof</code> returns "object" for arrays, so <code>Array.isArray()</code> is the reliable check.</p>
+<pre class="code">console.log(fruits.toString());      // "Banana,Orange,Apple,Mango"
+console.log(Array.isArray(fruits)); // true</pre>
+<pre class="output" id="out-5"></pre>
+
+<h2>Step 6: Create an Object</h2>
+<p><strong>Goal:</strong> store related values under names.</p>
+<p><strong>Concept:</strong> an object holds key-value pairs. Use dot notation or bracket notation to read a value.</p>
+<pre class="code">const person = { name: "Sourav", age: 23 };
+console.log(person.name);     // "Sourav"
+console.log(person["age"]);   // 23</pre>
+<pre class="output" id="out-6"></pre>
+
+<h2>Step 7: Update, Add, and Delete Properties</h2>
+<p><strong>Goal:</strong> change an existing property, add a new one, and remove one.</p>
+<p><strong>Concept:</strong> assigning to an existing key updates it. Assigning to a new key adds it. <code>delete</code> removes it.</p>
+<pre class="code">person.age = 24;
+person.city = "Noida";
+console.log(person);
+delete person.city;
+console.log(person.city);   // undefined</pre>
+<pre class="output" id="out-7"></pre>
+<div class="checkpoint"><strong>Checkpoint:</strong> the last value is undefined, because the property was deleted.</div>
+
+<h2>Step 8: Loop Through an Object</h2>
+<p><strong>Goal:</strong> print every key and value in an object, and count its properties.</p>
+<p><strong>Concept:</strong> <code>for...in</code> visits each key. <code>Object.keys()</code> returns a list of the keys.</p>
+<pre class="code">for (const key in person) {
+  console.log(key, person[key]);
+}
+console.log(Object.keys(person).length);   // 2</pre>
+<pre class="output" id="out-8"></pre>
+
+<h2>Step 9: Find and Fix Two Bugs</h2>
+<p><strong>Goal:</strong> find an off-by-one error and a misspelled property name.</p>
+<p><strong>Concept:</strong> an index that goes past the last item prints undefined. A misspelled key also returns undefined.</p>
+<p><strong>Part A (buggy):</strong> the loop uses <code>&lt;=</code>.</p>
+<pre class="code">const names = ["Ana", "Ben", "Cy"];
+for (let i = 0; i &lt;= names.length; i++) {
+  console.log(names[i]);   // the last line is undefined
+}</pre>
+<pre class="output" id="out-9a"></pre>
+<p><strong>Part A (fixed):</strong> change <code>&lt;=</code> to <code>&lt;</code>.</p>
+<pre class="output" id="out-9b"></pre>
+<p><strong>Part B (buggy):</strong></p>
+<pre class="code">const pet = { name: "Rex" };
+console.log(pet.nmae);   // undefined</pre>
+<pre class="output" id="out-9c"></pre>
+<p><strong>Part B (fixed):</strong> change <code>pet.nmae</code> to <code>pet.name</code>.</p>
+<pre class="output" id="out-9d"></pre>
+<div class="checkpoint"><strong>Checkpoint:</strong> the buggy loop ends with undefined, and the fixed loop prints Ana, Ben, Cy. The fixed property prints Rex.</div>
+<p class="teacher">Teacher note: both bugs print undefined, so look at the loop condition and the spelling of each name.</p>
+
+<h2>Step 10: Pause the Code with a Breakpoint</h2>
+<p><strong>Goal:</strong> pause the running script and read a variable's value.</p>
+<p><strong>Concept:</strong> a breakpoint stops the code at a line. The Scope panel shows the current values of variables.</p>
+<ol>
+  <li>Press F12 and click the Sources tab.</li>
+  <li>Open script.js from the file list.</li>
+  <li>Click the line number of the buggy <code>for</code> loop in Step 9 to set a breakpoint.</li>
+  <li>Reload this page.</li>
+  <li>Look at the Scope panel and find <code>i</code>. Press F10 to run one line.</li>
+</ol>
+<div class="checkpoint"><strong>Checkpoint:</strong> the code pauses at the <code>for</code> line, and the Scope panel shows the value of <code>i</code>.</div>
+
+<h2>Troubleshooting</h2>
+<table>
+  <tr><th>Symptom</th><th>Likely cause and fix</th></tr>
+  <tr><td>Step 1 still says "Checking that script.js loaded..."</td><td>index.html and script.js are not in the same folder, or the name is spelled differently (for example Script.js). Fix the name or folder and reload.</td></tr>
+  <tr><td>A box stays empty</td><td>Open F12, click the Console tab, and read the red error. The line number shows where the problem is.</td></tr>
+  <tr><td>Breakpoint never pauses</td><td>Reload the page after you set the breakpoint, and check that script.js is open in the Sources panel.</td></tr>
+</table>
+
+<script src="script.js"></script>
+</body>
+</html>

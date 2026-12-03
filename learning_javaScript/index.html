@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding document.getElementById()</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=display');
+    body { font-family: 'Inter', sans-serif; }
+    .code-font { font-family: 'Fira Code', monospace; }
+    
+    @keyframes pulse-highlight {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+      50% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+    .highlight-active {
+      animation: pulse-highlight 1.5s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-4 md:p-8 flex flex-col">
+
+  <!-- Header -->
+  <header class="max-w-6xl mx-auto w-full mb-8 text-center md:text-left">
+    <div class="flex items-center gap-3 justify-center md:justify-start">
+      <div class="p-2 bg-blue-600 rounded-lg">
+        <i class="fa-solid fa-code text-white text-xl"></i>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-bold text-white">JavaScript DOM Visualizer</h1>
+    </div>
+    <p class="text-slate-400 mt-2 text-sm md:text-base">
+      Interactive breakdown of <code class="code-font bg-slate-800 px-2 py-0.5 rounded text-blue-400">document.getElementById()</code>
+    </p>
+  </header>
+
+  <!-- Main Grid Container -->
+  <main class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 flex-grow">
+
+    <!-- Left Column: Interactive Controls & Rendered Web Page (7 cols) -->
+    <section class="lg:col-span-7 flex flex-col gap-6">
+
+      <!-- Action Panel -->
+      <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-lg">
+        <h2 class="text-lg font-semibold text-slate-200 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-play text-blue-400"></i> Interactive Actions
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button id="btnFindIntro" onclick="runFindElement('intro')" 
+            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-medium px-4 py-3 rounded-lg transition-all active:scale-95 shadow-md">
+            <i class="fa-solid fa-search"></i> Find ID: "intro"
+          </button>
+
+          <button id="btnFindMissing" onclick="runFindElement('nonExistentId')" 
+            class="flex items-center justify-center gap-2 bg-amber-600 hover:bg-amber-500 text-white font-medium px-4 py-3 rounded-lg transition-all active:scale-95 shadow-md">
+            <i class="fa-solid fa-ghost"></i> Find ID: "missing"
+          </button>
+
+          <button id="btnModifyText" onclick="modifyFoundElement()" disabled
+            class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium px-4 py-3 rounded-lg transition-all active:scale-95 shadow-md">
+            <i class="fa-solid fa-pen"></i> Change Text Content
+          </button>
+
+          <button id="btnReset" onclick="resetDemo()" 
+            class="flex items-center justify-center gap-2 bg-slate-700 hover:bg-slate-600 text-slate-200 font-medium px-4 py-3 rounded-lg transition-all active:scale-95">
+            <i class="fa-solid fa-rotate-left"></i> Reset State
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulated Webpage Viewport -->
+      <div class="bg-slate-800 border border-slate-700 rounded-xl overflow-hidden shadow-lg flex-grow flex flex-col">
+        <!-- Browser Top Bar -->
+        <div class="bg-slate-900 border-b border-slate-700 px-4 py-2.5 flex items-center gap-2">
+          <div class="flex gap-1.5">
+            <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
+          </div>
+          <div class="bg-slate-800 text-xs text-slate-400 code-font px-3 py-1 rounded-md flex-grow ml-2 truncate border border-slate-700">
+            https://example.com/dom-demo.html
+          </div>
+        </div>
+
+        <!-- Webpage Rendering Area -->
+        <div class="p-6 bg-slate-950 flex-grow flex flex-col justify-center gap-4">
+          <p class="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Rendered Webpage Area</p>
+          
+          <!-- Element 1: Heading without target ID -->
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800 transition-all">
+            <span class="text-xs code-font text-slate-500 block mb-1">&lt;h1&gt;</span>
+            <h1 class="text-xl font-bold text-slate-300">Welcome to My Webpage</h1>
+          </div>
+
+          <!-- Element 2: TARGET ELEMENT with id="intro" -->
+          <div id="introContainer" class="p-4 rounded-lg bg-slate-900 border-2 border-slate-700 transition-all relative">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-xs code-font text-blue-400 font-bold">&lt;p id="intro"&gt;</span>
+              <span id="targetBadge" class="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 code-font">Unselected</span>
+            </div>
+            
+            <!-- Actual target DOM node -->
+            <p id="intro" class="text-slate-200 text-lg transition-colors">
+              Hello! I am a paragraph with <code class="code-font text-yellow-400 font-semibold">id="intro"</code>.
+            </p>
+          </div>
+
+          <!-- Element 3: Button in DOM -->
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800 transition-all">
+            <span class="text-xs code-font text-slate-500 block mb-1">&lt;button id="footer-btn"&gt;</span>
+            <span class="inline-block bg-slate-800 text-slate-400 text-sm px-3 py-1.5 rounded">Static Footer Button</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Right Column: Code execution, Variable Memory View, Console Output (5 cols) -->
+    <section class="lg:col-span-5 flex flex-col gap-6">
+
+      <!-- Code Snippet & Executing Highlight -->
+      <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-lg">
+        <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-code-branch text-purple-400"></i> Executing Code Snippet
+        </h2>
+        <div class="bg-slate-950 rounded-lg p-4 code-font text-xs md:text-sm text-slate-300 border border-slate-800 space-y-1">
+          <div id="line1" class="px-2 py-1 rounded transition-colors">&lt;!-- HTML --&gt;</div>
+          <div id="line2" class="px-2 py-1 rounded transition-colors">&lt;p <span class="text-yellow-400">id="intro"</span>&gt;Hello!...&lt;/p&gt;</div>
+          <div id="line3" class="px-2 py-1 rounded transition-colors text-slate-500">// JavaScript</div>
+          <div id="line4" class="px-2 py-1 rounded transition-colors"><span class="text-purple-400">const</span> element = <span class="text-blue-400">document</span>.<span class="text-emerald-400">getElementById</span>(<span id="codeSearchId" class="text-amber-300">"intro"</span>);</div>
+        </div>
+      </div>
+
+      <!-- Variable Memory Inspection -->
+      <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-lg">
+        <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-memory text-emerald-400"></i> Memory Inspector (<code class="code-font text-blue-300">element</code> variable)
+        </h2>
+        <div id="memoryBox" class="bg-slate-950 rounded-lg p-4 border border-slate-800">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+            <span class="text-xs text-slate-400">Type:</span>
+            <span id="memType" class="text-xs code-font bg-slate-800 text-slate-300 px-2 py-0.5 rounded">uninitialized</span>
+          </div>
+          <div class="mt-3">
+            <span class="text-xs text-slate-400 block mb-2">Stored Value:</span>
+            <div id="memValue" class="code-font text-xs text-slate-400 bg-slate-900 p-3 rounded border border-slate-800">
+              undefined
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Execution Log Console -->
+      <div class="bg-slate-800 border border-slate-700 rounded-xl p-5 shadow-lg flex-grow flex flex-col">
+        <div class="flex justify-between items-center mb-3">
+          <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-2">
+            <i class="fa-solid fa-terminal text-amber-400"></i> Execution Log
+          </h2>
+          <button onclick="clearConsole()" class="text-xs text-slate-400 hover:text-white transition-colors">Clear</button>
+        </div>
+        <div id="consoleLog" class="bg-slate-950 rounded-lg p-3 code-font text-xs text-slate-300 border border-slate-800 flex-grow overflow-y-auto max-h-48 space-y-2">
+          <div class="text-slate-500">// Ready. Click a button above to run document.getElementById().</div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // Global variable representing the element in memory
+    let foundElementRef = null;
+
+    // Helper: Add log entries to visual console
+    function logMessage(msg, type = 'info') {
+      const consoleLog = document.getElementById('consoleLog');
+      const entry = document.createElement('div');
+      
+      let badgeColor = 'text-blue-400';
+      if (type === 'success') badgeColor = 'text-emerald-400';
+      if (type === 'warn') badgeColor = 'text-amber-400';
+      if (type === 'error') badgeColor = 'text-red-400';
+
+      const time = new Date().toLocaleTimeString().split(' ')[0];
+      entry.innerHTML = `<span class="text-slate-600">[${time}]</span> <span class="${badgeColor}">${msg}</span>`;
+      consoleLog.appendChild(entry);
+      consoleLog.scrollTop = consoleLog.scrollHeight;
+    }
+
+    function clearConsole() {
+      document.getElementById('consoleLog').innerHTML = '<div class="text-slate-500">// Console cleared.</div>';
+    }
+
+    // Run getElementById demo
+    function runFindElement(searchId) {
+      // Update code display string
+      document.getElementById('codeSearchId').textContent = `"${searchId}"`;
+      
+      // Reset visual state before query
+      const container = document.getElementById('introContainer');
+      const badge = document.getElementById('targetBadge');
+      const targetElement = document.getElementById('intro');
+      
+      container.classList.remove('border-blue-500', 'border-red-500', 'bg-blue-950/40', 'highlight-active');
+      container.classList.add('border-slate-700');
+
+      logMessage(`Executing: document.getElementById("${searchId}")...`, 'info');
+
+      // Actual JavaScript DOM Call
+      foundElementRef = document.getElementById(searchId);
+
+      // Memory Inspection Update
+      const memType = document.getElementById('memType');
+      const memValue = document.getElementById('memValue');
+      const btnModify = document.getElementById('btnModifyText');
+
+      if (foundElementRef !== null) {
+        // SUCCESS CASE
+        logMessage(`SUCCESS: Element found! Returned object representing &lt;p id="${searchId}"&gt;`, 'success');
+        
+        // Highlight in UI
+        container.classList.remove('border-slate-700');
+        container.classList.add('border-blue-500', 'bg-blue-950/40', 'highlight-active');
+        badge.textContent = 'Found in DOM!';
+        badge.className = 'text-xs px-2 py-0.5 rounded bg-blue-600 text-white code-font';
+
+        // Update Memory Inspector
+        memType.textContent = 'HTMLParagraphElement (Object)';
+        memType.className = 'text-xs code-font bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800';
+        
+        memValue.innerHTML = `
+          <div class="space-y-1">
+            <div><span class="text-purple-400">id:</span> "${foundElementRef.id}"</div>
+            <div><span class="text-purple-400">tagName:</span> "${foundElementRef.tagName}"</div>
+            <div><span class="text-purple-400">innerText:</span> "${foundElementRef.innerText.trim()}"</div>
+            <div><span class="text-purple-400">nodeType:</span> ${foundElementRef.nodeType} (Element)</div>
+          </div>
+        `;
+
+        btnModify.disabled = false;
+
+      } else {
+        // NULL / NOT FOUND CASE
+        logMessage(`FAILED: No element found with id="${searchId}". Method returned null.`, 'warn');
+
+        // Visual UI Feedback
+        badge.textContent = 'Not Found';
+        badge.className = 'text-xs px-2 py-0.5 rounded bg-amber-600 text-white code-font';
+
+        // Update Memory Inspector
+        memType.textContent = 'null (Primitive)';
+        memType.className = 'text-xs code-font bg-amber-950 text-amber-300 px-2 py-0.5 rounded border border-amber-800';
+        
+        memValue.innerHTML = `<span class="text-amber-400 font-bold">null</span> <span class="text-slate-500">(No object reference stored)</span>`;
+
+        btnModify.disabled = true;
+      }
+    }
+
+    // Demonstrate modifying the element once found
+    function modifyFoundElement() {
+      if (foundElementRef) {
+        const phrases = [
+          'JavaScript just updated my text content!',
+          'DOM manipulation complete!',
+          'Hello! I am a paragraph with id="intro".'
+        ];
+        
+        // Cycle text
+        const currentText = foundElementRef.innerText.trim();
+        let nextIndex = (phrases.indexOf(currentText) + 1) % phrases.length;
+        if (nextIndex === -1) nextIndex = 0;
+        
+        foundElementRef.innerText = phrases[nextIndex];
+        
+        logMessage(`Modified element.innerText = "${phrases[nextIndex]}"`, 'success');
+        
+        // Re-run inspection to show updated properties in memory box
+        runFindElement('intro');
+      }
+    }
+
+    // Reset everything to original state
+    function resetDemo() {
+      foundElementRef = null;
+      document.getElementById('intro').innerText = 'Hello! I am a paragraph with id="intro".';
+      
+      const container = document.getElementById('introContainer');
+      container.classList.remove('border-blue-500', 'border-red-500', 'bg-blue-950/40', 'highlight-active');
+      container.classList.add('border-slate-700');
+
+      const badge = document.getElementById('targetBadge');
+      badge.textContent = 'Unselected';
+      badge.className = 'text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400 code-font';
+
+      document.getElementById('memType').textContent = 'uninitialized';
+      document.getElementById('memType').className = 'text-xs code-font bg-slate-800 text-slate-300 px-2 py-0.5 rounded';
+      
+      document.getElementById('memValue').innerHTML = 'undefined';
+      document.getElementById('btnModifyText').disabled = true;
+
+      logMessage('Demo reset to initial state.', 'info');
+    }
+  </script>
+</body>
+</html>

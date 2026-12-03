@@ -1,0 +1,249 @@
+:root{
+    /*Font families for headings and body text*/
+    --font-heading: Calibri, Helvetica, sans-serif;
+    --font-body: "Times New Roman", Arial, serif;
+    /*font sizes for h1, h2, h3*/
+    --size-heading-1: 2.5rem;
+    --size-heading-2: 1.75rem;
+    --size-heading-3: 1.25rem;
+    /*colors */
+    --surface: #fff9fb; /*background*/
+    --card-color:#fff; /*card background color*/
+    --text: #2d1f26; /*text*/
+    --accent:#ffe6ef; /*link and button*/
+    --pink-primary:#b83b66; /*text heading*/
+    --border: #f0cddb;
+}
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    font-family:var(--font-body);
+    background-color: var(--surface);
+    color:var(--text);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+a{
+    color:var(--text);
+}
+a:hover{
+color:var(--pink-primary);
+text-decoration: none;
+}
+button{
+    border: var(--accent) solid 1px;
+    border-radius: 5;
+}
+header{
+    background-color: var(--card-color);
+    border-bottom:1px solid var(--accent);
+    position: sticky;
+    top:0;
+}
+h1,h2,h3{
+    font-family: var(--font-heading);
+
+}
+h1{ 
+    font-size: var(--size-heading-1);
+
+}
+h2{
+    font-size: var(--size-heading-2);
+}
+h3{
+    font-size: var(--size-heading-3);
+}
+/*navigation bar for gallery, about me, and contact*/
+.navbar{
+    
+    height:3rem;
+    display:flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+.banner{
+
+max-width: 100%;
+background-color: var(--border);
+display:flex;
+flex-direction: column;
+align-items: center;
+gap:1rem;
+position:sticky;
+top:2.4rem;
+border-bottom: var(--border) solid 1px;
+padding-bottom: 0.5rem;
+border-radius:12px;
+
+}
+.banner a{
+    gap: 1rem;
+    text-decoration: none;
+    border: var(--pink-primary) solid 1px;
+    background-color: var(--card-color);
+    border-radius: 15px;
+    padding: 5px;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    font-weight: 700;
+}
+main{
+    padding: 1rem;
+}
+.jump-links{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+/*styling for each category*/
+.category{
+    margin-bottom: 2.5rem;
+}
+.category h2{
+    color:var(--pink-primary);
+    border-bottom: var(--accent) solid 2px ;
+    padding-bottom: 0.25rem;
+    margin-bottom: 1rem;
+}
+/**/
+.grid{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap:1.25rem;
+}
+.pic-card{
+    background:var(--card-color);
+    border: var(--border) solid 1px;
+    border-radius: 12px;
+}
+.pic-card img{
+    width:100%;
+    max-width: 100%;
+    border-radius: 12px;
+    /* I use AI to make the pictures to be in the same ratio */
+    aspect-ratio: 4/5;
+    object-fit: cover;
+    
+
+}
+.pic-card p{
+    padding: 1rem;
+
+}
+/* Table, Video & Form */
+.box-section{
+    background:var(--card-color);
+    border: var(--border) solid 1px;
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+
+}
+.box-section h2{
+    color: var(--pink-primary);
+    border-bottom: var(--accent) solid 2px;
+    padding-bottom: 1rem;
+    margin-bottom:1rem;
+}
+video{
+    margin-top: 1rem;
+    border-radius: 12px;
+    border: var(--border) solid 1px;
+
+}
+table{
+    width:100%;
+    margin-top: 20px;
+    font-size: 12px;
+    
+}
+caption{
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    text-align: left;
+    
+}
+th,td{
+    border: var(--border) solid 1px;
+    padding: 10px 10px;
+    text-align: left;
+
+}
+th{
+    background-color: var(--accent);
+}
+.contact-layout{
+    display:grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+form{
+    display:flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+legend{
+    font-weight: 600;
+}
+label{
+    font-weight: 600;
+    
+}
+form p{
+    margin-top: 0.75rem;
+}
+#name-error, #email-error{
+    color:red;
+}
+#successMsg{
+    font-weight:600;
+    color:#b83b66;
+}
+input, textarea{
+    padding: 0.5rem;
+    border: var(--border) solid 1px;
+    border-radius: 8px;
+}
+
+.btn{
+    margin-top: 0.5rem;
+    background-color: var(--pink-primary);
+    color: var(--surface);
+    border: var(--border) solid 2px;
+    font-weight: 700;
+    padding: 5px;
+    border-radius:5px;
+    margin: 8px;
+}
+.btn:hover{
+    opacity:0.75;
+}
+footer{
+    text-align: center;
+    padding:1.5rem 1rem;
+    border-top: var(--border) solid 1px;
+    background-color: var(--surface);
+}
+.disclaimer{
+    font-style:italic;
+    text-align: center;
+}
+/* Tablet breakpoint */
+@media(min-width: 768px){
+    .grid{
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+@media(min-width: 1024px){
+    .grid{
+        grid-template-columns: repeat(3,1fr);
+    }
+}

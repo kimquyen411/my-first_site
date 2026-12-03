@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang ="en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content="width=device-width, initial-scale = 1.0">
+        <title>Home</title>
+        <link rel="stylesheet" href="responsive-style.css">
+
+    </head>
+    <body>
+        <!-- The title and 2 references to the About Me and the Contact pages-->
+        <header>
+            <h1>Delicious Vietnamese Food</h1>
+
+            <nav>
+                <a href="about.html">About Me</a>
+                <a href = "contact.html">Contact</a>
+            </nav>
+        </header>
+        <!--A list of Vietnamese food-->
+        <main>
+            <section id="interactive-section">
+                <h2 id = "interactive-heading">Vietnamese Food Community & Ideas</h2>
+                <div class="container">
+                <label for = "name-input">Enter your name:</label>
+                <input type="text" id = "name-input" placeholder="Your name">
+                <button id = "visit-btn" type="button">Log Visit</button>
+                <p id = "greeting"></p>
+
+                <button id ="add-btn" type="button">Add New Dish Idea</button>
+                <button id = "toggle-btn" type="button">Show/Hide Dish Ideas</button>
+            </div>
+                <div id = "idea-list"></div>
+            </section>
+            <section id="home">
+                
+                <!-- the first food (banh xeo) with a desciption, an image, and a Youtube video-->
+                <article>
+                <h2>Bánh Xèo (Sizzling Vietnamese Crêpes) </h2>
+                <img src="/INF201_Quyen_Assignment4/images/banh_xeo_500.jpg" alt="Banh Xeo with crispy and golden brown crust and dipping sauce and veggies">
+
+                <p><strong>Vietnamese Bánh Xèo</strong>, sometimes called <em>Vietnamese pancakes</em>, or <em>Vietnamese crêpes</em>. It has irresistible crispy, yet delicate, golden brown crust. And the inside of the bánh xèo is filled with delicious flavors: pork and shrimp, and sprinklings of mung bean, onions and bean sprouts.</p>
+                <h3>Here is a tutorial to make Bánh Xèo :</h3>
+                <iframe
+                    width="315"
+                    height="560"
+                    src="https://www.youtube.com/embed/lasoPZyhOBA"
+                    title="YouTube video player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                    </iframe>
+                </article>
+                
+                <!--The 2nd food (Pho) with a description, an image, and a Youtube video-->
+
+                <article>
+                    <h2>Phở (Vietnamese Noodle Soup)</h2>
+                    <img src="/INF201_Quyen_Assignment4/images/pho_bo_500.jpeg" alt="a bowl of pho with chopticks on top and a sauce on the side" >
+                    <p><strong>Phở</strong> is a <em> traditional Vietnamese food</em>. Made from scratch with the signature broth that's light yet at the same time so full of flavour, it's infused with spices like cinnamon, star anise and cardamom. The soup is utterly addictive and every spoonful leaves you wanting more! </p>
+                    <p>
+                        There are variations of phở:</p> 
+                        <ul>
+                            <li>Phở Bò (Vietnamese Beef Noodle Soup)</li>
+                            <li>Phở Gà (Vietnamese Chicken Noodle Soup)</li>
+                            <li> Phở Hải Sản (Vietnamese Seafood Noodle Soup)</li>
+                        </ul>
+                    
+
+                        <p><em>Phở Bò is the original one!</em>
+                            </p>
+                        <h3>Here is a tutorial to make Phở Bò:</h3>
+                        <iframe width="315" height="560" src="https://www.youtube.com/embed/9Sg21AHuO4A"title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                        </iframe>
+                </article>
+                <aside class="bon-appetite">
+                    <p>There will be more food coming up!</p>
+                    <p>Stay tune! & Bon appettite!</p>
+                </aside>
+            </section>
+        </main>
+        <img class="decor" src="https://www.clker.com/cliparts/6/R/w/v/x/Z/green-fancy-line-md.png" alt="">
+        <footer>
+            <p>&copy; 2026 Quyen Nguyen. Built for INF 201 </p>
+        </footer>
+
+       <script src="script.js"></script> 
+    </body>
+</html>

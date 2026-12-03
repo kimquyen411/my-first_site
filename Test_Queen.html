@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact</title>
+    </head>
+    <body>
+        <!--Navigation to home, about me, and contact pages-->
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Me</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main>
+            <article>
+                <h1>Contact Me</h1>
+                <!--Information about the links to viet food from the Home page-->
+                <section>
+                    <p>If you would like more details in making bánh xèo, you can read more at
+                        <a href="https://www.thekitchn.com/banh-xeo-vietnamese-crepes-recipe-23717108" target="_blank" rel="noopener noreferrer">Bánh Xèo Tutorial</a>
+                    </p>
+                    <p>If you would like more details in making phở, you can read more at
+                        <a href="https://www.recipetineats.com/vietnamese-pho-recipe/" target="_blank" rel="noopener noreferrer">Phở Tutorial</a>
+                    </p>
+                    <!--Embedding email for users to DM me-->
+                    <p>If you have any questions or interest in making Vietnamese food, please DM me <a href="mailto:kimquyen41102@gmail.com">here</a> or through the following form.</p>
+                </section>
+                <hr>
+                <!--Asking users to fill out the form-->
+                <section>
+                    <h2>Here is the form:</h2>
+                    <form action="#" method="post">
+                        <fieldset>
+                            <legend>Get in Touch & Feedback</legend>
+
+                            <!--User type first name here-->
+                            <p>
+                                <label for="fname">First name:</label><br>
+                                <input type="text" id="fname" name="fname" required>
+                            </p>
+
+                            <!--User type last name here-->
+                            <p>
+                                <label for="lname">Last name:</label><br>
+                                <input type="text" id="lname" name="lname" required>
+                            </p>
+
+                            <!--User enter email address here-->
+                            <p>
+                                <label for="email">Email:</label><br>
+                                <input type="email" id="email" name="email" required>
+                            </p>
+
+                            <!--User select ONLY ONE option-->
+                            <fieldset>
+                                <legend>Would you like me to email you with updates on more Vietnamese food?</legend>
+                                <input type="radio" id="like" name="updates_on_Vfood" value="Yes">
+                                <label for="like">Yes</label><br>
+                                <input type="radio" id="unlike" name="updates_on_Vfood" value="No">
+                                <label for="unlike">No</label>
+                            </fieldset><br>
+
+                            <!--User can select more than ONE options-->
+                            <fieldset>
+                                <legend>Which one do you prefer? (Select both if applicable)</legend>
+                                <input type="checkbox" id="dry" name="food_preference" value="dry">
+                                <label for="dry">I prefer dry food</label><br>
+                                <input type="checkbox" id="soup" name="food_preference" value="soup">
+                                <label for="soup">I prefer soup</label>
+                            </fieldset><br>
+
+                            <!--Submit button-->
+                            <button type="submit">Submit</button>
+                        </fieldset>
+                    </form>
+                </section>
+            </article>
+        </main>
+        <footer>
+            <p>&copy; 2026 Quyen Nguyen. Built for INF 201</p>
+        </footer>
+    </body>
+</html>

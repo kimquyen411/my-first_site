@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internal CSS Demo</title>
+    <style>
+        h1{
+        color: rgb(252, 5, 46);
+        }
+        /*2. SELECTORS*/
+        .highlight{
+            background: white;
+        }
+        #main-title{
+            color: green;
+        }
+        a[target="_blank"]{
+            color:skyblue;
+        }
+        /*attribute selector*/
+        a[target="_blank"]:hover{
+            color: seagreen;
+        }
+            /*pseudo-class selector*/
+        li:hover{
+            color:seagreen;
+        }
+        p{
+            font-family: Arial, sans-serifl;
+            color: green;
+        }
+        *{
+            box-sizing: border-box; /*width/height including padding+border*/
+        }
+        .box{
+            width:200px;
+            padding: 20px;
+            border: 4px solid seagreen;
+            margin:10px;
+            background: white;
+        }
+        /*FLEX BOX*/
+        nav ul{
+            display:flex;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+
+        }
+        .card-row{
+            display:flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .card{
+            flex: 1 1 120px;
+            padding: 12px;
+            background: white;
+            border: 1px solid black;
+
+        }
+
+
+    </style>
+</head>
+<body>
+    <h1 id ="main-title">Internal CSS Demo</h1>
+    <p>Visit<a href = "https://fred.stlouisfed.org/" target="_blank"> this link</a></p>
+    <ul>
+        <li>Hover over me (pseudo-class)</li>
+    </ul>
+    <p>This paragraph is styled using internal CSS.
+        INF 201-Fall 2026
+    </p>
+     <!-- Box Model -->
+ <div class="box">This div is 200px wide, with padding, a border, and a margin.</div>
+
+  <!-- Flexbox: nav -->
+  <nav>
+    <ul>
+      <li>Home</li>
+      <li>About</li>
+      <li>Contact</li>
+    </ul>
+  </nav>
+
+  <!-- Flexbox: card row -->
+  <div class="card-row">
+    <div class="card">Card 1</div>
+    <div class="card">Card 2</div>
+    <div class="card">Card 3</div>
+  </div>
+</body>
+</html>

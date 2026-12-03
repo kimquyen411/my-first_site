@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prof. Rahman — About</title>
+</head>
+<body>
+
+  <header>
+    <h1>Prof. Rahman</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <h2>About Me</h2>
+
+    <!-- ARTICLE: standalone content — this still makes complete sense read on its own -->
+    <article>
+      <h3>My Research</h3>
+      <p>
+        I'm currently working on my <strong>PhD</strong> while also teaching as an
+        <strong>Adjunct Lecturer</strong>. My research is in <em>Health Data</em>, where I use
+        <em>Machine Learning</em> and <em>Generative AI</em> to look for patterns and build tools
+        that can eventually help improve how health information is understood and used.
+      </p>
+    </article>
+
+    <!-- ASIDE: related but secondary — the page still works fine without this box -->
+    <aside>
+      <p>
+        <strong>Fun fact:</strong> I picked up golf about two years ago. I'm not chasing a Tiger
+        Woods career — just steady, slow improvement, one round at a time.
+      </p>
+    </aside>
+
+    <!--
+      A REAL TABLE: caption + thead/th + tbody/td, built from genuinely my own information.
+      rowspan is used because "Several years" applies to both Cooking and Watching Movies.
+      colspan is used on the closing note row, since it applies across the whole table.
+    -->
+    <table>
+      <caption>My Hobbies</caption>
+      <thead>
+        <tr>
+          <th>Hobby</th>
+          <th>Details</th>
+          <th>How Long</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Golf</td>
+          <td>Working on consistency, one round at a time — not trying to play like Tiger Woods, just better than last time.</td>
+          <td>2 years</td>
+        </tr>
+        <tr>
+          <td>Cooking</td>
+          <td>I enjoy cooking dishes from a lot of different cuisines. My best dish is chicken biryani.</td>
+          <td rowspan="2">Several years</td>
+        </tr>
+        <tr>
+          <td>Watching Movies</td>
+          <td>One of my favorite ways to unwind after a long week of research and teaching.</td>
+        </tr>
+        <tr>
+          <td colspan="3">Always open to picking up something new.</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </main>
+
+  <footer>
+    <p>&copy; Prof. Rahman</p>
+  </footer>
+
+</body>
+</html>

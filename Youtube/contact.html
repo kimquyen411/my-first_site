@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prof. Rahman — Contact</title>
+</head>
+<body>
+
+  <!--
+    FOLDER STRUCTURE THIS PAGE EXPECTS:
+      videos/nyc-trip.mp4           (your real video — already included)
+      audio/welcome.mp3  + audio/welcome.ogg   (your own audio, in two formats — still placeholders)
+    Two audio formats are included because not every browser supports every audio format —
+    the browser tries each <source> in order and plays the first one it understands.
+  -->
+
+  <header>
+    <h1>Prof. Rahman</h1>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <h2>Get in Touch</h2>
+
+    <!--
+      FORM NOTE: action="#" is a placeholder since this demo has no real server behind it.
+      In a real deployment, action would point to whatever script/endpoint processes the form.
+    -->
+    <form action="#" method="post">
+
+      <label for="name">Name</label><br>
+      <input type="text" id="name" name="name" required><br><br>
+
+      <label for="email">Email</label><br>
+      <input type="email" id="email" name="email" required><br><br>
+
+      <label for="reason">Reason for Contact</label><br>
+      <select id="reason" name="reason">
+        <option value="research">Research Collaboration</option>
+        <option value="course">INF201 Course Question</option>
+        <option value="other">Something Else</option>
+      </select><br><br>
+
+      <label for="message">Message</label><br>
+      <textarea id="message" name="message" rows="5" cols="40"></textarea><br><br>
+
+      <input type="checkbox" id="updates" name="updates">
+      <label for="updates">Send me occasional updates</label><br><br>
+
+      <button type="submit">Send</button>
+
+    </form>
+
+    <hr>
+
+    <h2>A Short Hello</h2>
+
+    <!--
+      AUDIO PATH + TYPO FIX, both demonstrated correctly here:
+        1. The path is relative ("audio/welcome.mp3"), not a local path from one computer's hard
+           drive (something like "C:\Users\Name\Music\welcome.mp3" only works on that one machine
+           and breaks the moment the file is opened anywhere else, including by your instructor).
+        2. Every <source> has a real src (never left empty, src="") and the attribute is spelled
+           "type", not "typ" — a one-letter typo like that silently breaks the fallback with no
+           visible error.
+    -->
+    <audio controls>
+      <source src="audio/welcome.mp3" type="audio/mpeg">
+      <source src="audio/welcome.ogg" type="audio/ogg">
+      Your browser does not support embedded audio.
+    </audio>
+
+    <h2>A Quick Clip — New York City</h2>
+
+    <!--
+      VIDEO FALLBACK FIX: always put real fallback content between <video> and </video> —
+      either plain text, or (even better) a direct download link like the one below. That way,
+      a visitor whose browser can't play the embedded format still has a way to get the file.
+    -->
+    <video width="300" controls>
+      <source src="video/nyc-trip.mp4" type="video/mp4">
+      Your browser does not support embedded video.
+      <a href="video/nyc-trip.mp4">Download the video instead</a>.
+    </video>
+
+    <h2>Also Enjoy: A Quick Clip</h2>
+
+    <!--
+      EMBEDDING A YOUTUBE VIDEO PROPERLY:
+        1. Take any YouTube URL and find the video's ID — the part after "watch?v=", or after
+           "shorts/" for a Shorts link. For https://www.youtube.com/shorts/noK26XknCFY,
+           the ID is: noK26XknCFY
+        2. Build an embed URL in this exact form: https://www.youtube.com/embed/VIDEO_ID
+        3. Put that embed URL in an <iframe>'s src — never the original watch/shorts URL, which
+           is a full web page, not an embeddable video.
+        4. Always include a real "title" attribute (accessibility — screen readers announce it),
+           and "allowfullscreen" so visitors can expand it. Avoid the old "frameborder" attribute;
+           it isn't part of the current HTML standard and will get flagged by a validator.
+    -->
+    <iframe
+      width="315"
+      height="560"
+      src="https://www.youtube.com/embed/noK26XknCFY"
+      title="YouTube video player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen>
+    </iframe>
+
+  </main>
+
+  <footer>
+    <p>&copy; Prof. Rahman</p>
+  </footer>
+
+</body>
+</html>

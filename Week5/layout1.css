@@ -1,0 +1,80 @@
+:root{
+    --step-0: 1rem;
+    --step-1: 1.25rem;
+    --step-2: 1.75rem;
+    --step-3: 2.5rem;
+
+    --surface: hsla(270,69%,50%,0.445);
+    --text: hsl(215 25% 25%);
+    --accent:hsl(205 60% 30%);
+    --accent-hover: hsl(205 70% 30%);
+
+
+}
+.layout{
+    display:grid;
+    grid-template-columns: 1fr 3fr 1fr;
+    gap: 1rem;
+
+    grid-template-areas:
+    "head head head"
+    "nav main aside"
+    "foot foot foot"
+}
+h1{
+    font-size: var(--step-3);
+}
+h2{
+    font-size: var(--step-2);
+}
+nav{
+    position:sticky;
+}
+header{
+    grid-area:head
+}
+nav{
+    grid-area: nav;
+    
+}
+
+main{
+    grid-area: main;
+    
+}
+
+aside{
+    grid-area: aside;
+    
+}
+footer{
+    grid-area: foot;
+    
+}
+.card{
+    background: white;
+    padding: 1 rem;
+    position: relative;
+}
+.badge{
+    position: absolute;
+    top: 8px;
+
+}
+img{
+    max-width: 80%;
+    height: auto;
+}
+
+body{
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+h1,h2,h3{
+    font-family:"Times New Roman", Times, serif;
+}
+
+p{
+    max-width:  65ch;
+}
